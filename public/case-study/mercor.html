@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercor Case Study · LoopForge</title>
+<meta name="description" content="Independent growth case study: why Mercor's expert pool is bigger than its paid work, and a hypothesis to activate the idle 90%.">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+/* VOICE: sharp research brief, confident, honest about what is estimate vs fact
+   IDEA: an analyst's working file: one big gap, measured, then a fix you can play with
+   PICTURE: the 5M → 300K → 30K funnel at true scale, the fall itself is the story
+   COLOUR and TYPE: white paper, ink #0f1217, LoopForge orange #c2410c, one deep ink band; Hanken Grotesk 300 display + 400/700
+   LAYOUT: hero with live funnel, then chapters: engine loop, five risks, the exchange simulator, calculator, stress test, sources */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#f6f4ef,#171b22);--ink:light-dark(#0f1217,#f1f0eb);--mute:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#e3e0d8,#2b313b);--acc:light-dark(#c2410c,#ec6a2e);--soft:light-dark(#fbe9df,#33201a);--band:#0f1217}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.top nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}.top nav a{color:var(--mute);text-decoration:none}.top nav a:hover{color:var(--acc)}
+@media(max-width:760px){.top nav{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 12px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:300;letter-spacing:-.02em}
+.hero h1 b{font-weight:800;color:var(--acc)}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--mute);margin:18px 0 0;max-width:58ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
+.funnel{background:var(--paper);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.fstage{margin-bottom:18px}.fstage:last-of-type{margin-bottom:8px}
+.frow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+.frow b{font-size:clamp(26px,3vw,36px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fbar{height:30px;border-radius:8px;background:var(--line);margin-top:6px;overflow:hidden}
+.fbar span{display:block;height:100%;width:0;border-radius:8px;background:var(--ink);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.fstage.hot .fbar span{background:var(--acc)}
+.fnote{font-size:13px;color:var(--mute);margin:12px 0 0}
+.zoom{display:flex;gap:6px;margin-bottom:18px;background:var(--bg);border-radius:10px;padding:4px;width:max-content}
+.zoom button{border:0;background:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);min-height:40px}
+.zoom button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <div class="brand"><svg aria-hidden="true" width="24" height="26" viewBox="250 230 580 620"><path d="M425 356A230 230 0 1 0 655 356" fill="none" stroke="currentColor" stroke-width="84"/><path d="M540 251 614 325 540 399 466 325Z" fill="#c2410c"/></svg>LoopForge <span style="font-weight:400;color:var(--mute)">· Case study</span></div>
+  <nav aria-label="Sections"><a href="../index.html#archive">← LoopForge</a><a href="#engine">Engine</a><a href="#risks">Risks</a><a href="#exchange">Hypothesis</a><a href="#calculator">Calculator</a><a href="#stress">Stress test</a><a href="#sources">Sources</a></nav>
+</header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <p class="kick">GROWTH CASE STUDY · MERCOR</p>
+    <h1>300,000 experts in the network. <b>About 30,000</b> at work in a given week.</h1>
+    <p class="lead">Mercor is exceptional at finding and screening experts. Its bottleneck is paid work. This is my hypothesis for activating the idle pool and reducing its dependence on a handful of AI labs.</p>
+    <div class="meta"><span>By Hira · LoopForge</span><span>First drafted September 2026</span><span>Figures refreshed December 2026</span></div>
+  </div>
+  <div class="funnel" id="funnel">
+    <div class="zoom" role="group" aria-label="Funnel scale"><button type="button" aria-pressed="true" data-scale="true">True scale</button><button type="button" aria-pressed="false" data-scale="zoom">Zoom in</button></div>
+    <div class="fstage" data-v="5000000"><div class="frow"><span>Screened by the AI interviewer</span><b data-count="5000000">0</b></div><div class="fbar"><span></span></div></div>
+    <div class="fstage" data-v="300000"><div class="frow"><span>In the expert network</span><b data-count="300000">0</b></div><div class="fbar"><span></span></div></div>
+    <div class="fstage hot" data-v="30000"><div class="frow"><span>Active in a given week</span><b data-count="30000">0</b></div><div class="fbar"><span></span></div></div>
+    <p class="fnote">Fewer than 1 in 100 screened candidates, and about 1 in 10 network members, is doing paid work in a given week. Figures rounded; sources at the end.</p>
+  </div>
+</div></section>
+
+<style>
+.dark{background:var(--band);color:#f1f0eb}
+.dark .kick{color:#ec6a2e}.dark p.sub{color:#a3a7ad}
+h2{font-size:clamp(30px,4vw,46px);font-weight:300;letter-spacing:-.01em}
+h2 b{font-weight:800}
+p.sub{font-size:18px;color:var(--mute);margin:14px 0 0;max-width:62ch}
+.engine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:40px}
+@media(max-width:900px){.engine{grid-template-columns:minmax(0,1fr)}}
+.ring{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.ring::before{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dashed #3a414d;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring .core{position:absolute;inset:32%;border-radius:50%;background:#ec6a2e;color:#0f1217;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;font-size:clamp(13px,1.6vw,16px);line-height:1.25}
+.node{position:absolute;transform:translate(-50%,-50%);border:2px solid #3a414d;background:#171b22;color:#f1f0eb;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700;font-size:15px;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s}
+.node:hover{border-color:#ec6a2e}
+.node[aria-selected=true]{background:#ec6a2e;border-color:#ec6a2e;color:#0f1217;transform:translate(-50%,-50%) scale(1.08)}
+.detail{background:#171b22;border:1px solid #2b313b;border-radius:20px;padding:clamp(22px,3vw,32px);min-height:300px}
+.detail .step{font-size:13px;font-weight:700;color:#ec6a2e}
+.detail h3{font-size:28px;font-weight:700;margin:8px 0 12px}
+.detail p{margin:0 0 14px;color:#d9d7d1}
+.detail .ev{font-size:14px;color:#a3a7ad;border-top:1px solid #2b313b;padding-top:12px}
+.detail a{color:#ec6a2e}
+.dots{display:flex;gap:6px;margin-top:16px}.dots span{width:24px;height:4px;border-radius:2px;background:#2b313b}.dots span.on{background:#ec6a2e}
+@media(max-width:560px){.node{font-size:13px;padding:8px 12px}}
+</style>
+<section class="band dark" id="engine"><div class="wrap">
+  <p class="kick">01 · HOW THE ENGINE WORKS</p>
+  <h2>A loop that turns <b>model gaps</b> into contracts</h2>
+  <p class="sub">Click any stage. It also plays on its own.</p>
+  <div class="engine">
+    <div class="ring" id="ring" role="tablist" aria-label="Growth engine stages">
+      <div class="core">Model gaps → lab contracts → expert demand</div>
+    </div>
+    <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:36px}
+.risk{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);min-height:190px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.risk:hover{transform:translateY(-4px);border-color:var(--acc)}
+.risk:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.risk .n{font-size:13px;font-weight:800;color:var(--acc)}
+.risk h3{font-size:20px;font-weight:700}
+.risk .more{font-size:15px;color:var(--mute);display:none}
+.risk[aria-expanded=true]{background:var(--soft);border-color:var(--acc)}
+.risk[aria-expanded=true] .more{display:block}
+.risk .tag{margin-top:auto;font-size:13px;font-weight:700;color:var(--mute)}
+.risk[aria-expanded=true] .tag{display:none}
+</style>
+<section class="band" id="risks"><div class="wrap">
+  <p class="kick">02 · DIAGNOSIS</p>
+  <h2>The bottleneck is <b>demand</b>, not talent</h2>
+  <p class="sub">Supply is abundant and buyers are few. Every idle expert is a recruit for a competitor. Five vulnerabilities follow; tap one to open it.</p>
+  <div class="risks" id="riskGrid"></div>
+</div></section>
+
+<style>
+.sim{margin-top:36px;border-radius:24px;background:var(--paper);padding:clamp(20px,3vw,36px)}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:5px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 18px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--mute);min-height:44px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.persona{display:flex;align-items:center;gap:14px;margin:22px 0 8px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.track{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;margin-top:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;border-radius:2px;background:var(--line)}
+.track .prog{position:absolute;left:0;top:21px;height:4px;border-radius:2px;background:var(--acc);transition:width .6s ease}
+.st{position:relative;display:flex;flex-direction:column;gap:10px;opacity:.38;transition:opacity .4s}
+.st.on{opacity:1}
+.st i{width:46px;height:46px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;transition:background .4s,border-color .4s,color .4s}
+.st.on i{border-color:var(--acc);background:var(--acc);color:#fff}
+.st.bad.on i{background:var(--ink);border-color:var(--ink)}
+.st b{font-size:16px}.st span{font-size:14px;color:var(--mute);line-height:1.45}
+@media(max-width:760px){.track{grid-template-columns:minmax(0,1fr)}.track::before,.track .prog{display:none}.st{flex-direction:row;align-items:flex-start}.st i{flex:none}}
+.verdict{margin-top:24px;padding:16px 20px;border-radius:14px;font-weight:600}
+.verdict.bad{background:var(--line)}.verdict.good{background:var(--soft);color:var(--ink)}
+</style>
+<section class="band" id="exchange" style="padding-top:0"><div class="wrap">
+  <p class="kick">03 · THE HYPOTHESIS</p>
+  <h2>An expert exchange, <b>judged on outputs</b></h2>
+  <p class="sub">A reviewed marketplace where experts sell benchmarked work and assets to enterprises adopting AI, and Mercor takes a fee on every sale. Lab work stays the premium tier. Follow one idle expert through both worlds.</p>
+  <div class="sim">
+    <div class="tabs" role="tablist" aria-label="Scenario"><button type="button" role="tab" aria-selected="true" data-mode="today">Today</button><button type="button" role="tab" aria-selected="false" data-mode="ex">With the exchange</button></div>
+    <div class="persona"><div class="avatar" aria-hidden="true">TL</div><div><b>A tax lawyer, screened and approved</b><br><span style="color:var(--mute);font-size:14px">An example expert, not a real person</span></div></div>
+    <div class="track" id="track"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-direction:column;gap:18px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:#a3a7ad}
+.ctl label span{display:flex;justify-content:space-between;gap:12px}
+.ctl label b{color:#f1f0eb;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input{width:100%;accent-color:#ec6a2e;height:32px;cursor:pointer}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+@media(max-width:520px){.out{grid-template-columns:minmax(0,1fr)}}
+.out div{background:#171b22;border:1px solid #2b313b;border-radius:18px;padding:20px}
+.out small{font-size:14px;color:#a3a7ad}
+.out b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.out .hl b{color:#ec6a2e}
+.share{grid-column:1/-1}
+.sharebar{height:14px;border-radius:7px;background:#2b313b;margin-top:12px;overflow:hidden}.sharebar span{display:block;height:100%;background:#ec6a2e;border-radius:7px;transition:width .5s ease}
+.cnote{grid-column:1/-1;font-size:14px;color:#a3a7ad;margin:0}
+</style>
+<section class="band dark" id="calculator"><div class="wrap">
+  <p class="kick">04 · WHAT IT COULD BE WORTH</p>
+  <h2>Activate a little of the <b>idle 270,000</b></h2>
+  <p class="sub">Move the sliders. Every output comes from these three assumptions and the public network figures; none of it is Mercor data.</p>
+  <div class="calc">
+    <div class="ctl">
+      <label><span>Share of idle experts who sell on the exchange<b id="vAct"></b></span><input id="act" type="range" min="0.5" max="10" step="0.5" value="2"></label>
+      <label><span>Average sales per active seller, per month<b id="vSale"></b></span><input id="sale" type="range" min="100" max="3000" step="50" value="600"></label>
+      <label><span>Mercor's transaction fee<b id="vFee"></b></span><input id="fee" type="range" min="5" max="30" step="1" value="15"></label>
+    </div>
+    <div class="out">
+      <div><small>Idle experts now earning</small><b id="oSellers">0</b></div>
+      <div><small>Monthly sales on the exchange</small><b id="oGmv">$0</b></div>
+      <div class="hl"><small>Mercor fee revenue, per year</small><b id="oFee">$0</b></div>
+      <div><small>Sellers per active lab contractor</small><b id="oRatio">0</b></div>
+      <div class="share"><small>Exchange fees as a share of today's ~$2B gross run rate</small><b id="oShare" style="font-size:28px">0%</b><div class="sharebar"><span id="shareBar"></span></div></div>
+      <p class="cnote">Illustrative only. Idle pool = 300,000 network − 30,000 weekly active. The real test is whether enterprise buyers show up, which is why the pilot starts in one industry.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.acc{margin-top:32px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;min-height:44px;font-size:19px;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:26px;font-weight:300;color:var(--acc);transition:transform .25s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:0 0 22px}
+@media(max-width:700px){.acc .body{grid-template-columns:minmax(0,1fr)}}
+.acc .body small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.acc .fix small{color:var(--acc)}
+.answer{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:800px){.answer{grid-template-columns:minmax(0,1fr)}}
+.answer div{padding:22px;border-radius:18px;background:var(--paper)}
+.answer small{font-size:13px;font-weight:700;color:var(--mute)}
+.answer b{display:block;font-size:24px;margin:6px 0 6px}
+.answer .yes b{color:var(--acc)}
+.answer p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<section class="band" id="stress"><div class="wrap">
+  <p class="kick">05 · STRESS TEST</p>
+  <h2>Where it could fail, <b>and the refinement</b></h2>
+  <div class="answer">
+    <div class="yes"><small>RETENTION</small><b>Yes</b><p>If the exchange produces paid work for experts who would otherwise sit idle.</p></div>
+    <div><small>EXPANSION</small><b>Plausible, slower</b><p>Enterprise buyers must be found and proven one industry at a time.</p></div>
+    <div><small>LAB DEPENDENCY</small><b>Reduced over years</b><p>Not quarters: lab work stays the core revenue for a long time.</p></div>
+  </div>
+  <div class="acc" id="acc"></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:32px;counter-reset:p}
+.plan div{padding:20px;border-radius:18px;border:1px solid var(--line)}
+.plan div::before{counter-increment:p;content:counter(p,decimal-leading-zero);display:block;font-size:28px;font-weight:800;color:var(--acc);margin-bottom:8px}
+.plan b{display:block;margin-bottom:4px}.plan span{font-size:15px;color:var(--mute)}
+.src{margin-top:16px;padding:0;list-style:none;columns:2;column-gap:40px}
+@media(max-width:760px){.src{columns:1}}
+.src li{break-inside:avoid;padding:6px 0;font-size:15px}.src a{color:var(--ink)}.src a:hover{color:var(--acc)}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:22px max(5vw,16px)}
+</style>
+<section class="band" id="pilot" style="background:var(--paper)"><div class="wrap">
+  <p class="kick">06 · PROTOTYPE PLAN</p>
+  <h2>Prove one full loop <b>first</b></h2>
+  <p class="sub">An expert scored on outputs, a listing reviewed, an enterprise purchase, and a fee recorded.</p>
+  <div class="plan">
+    <div><b>Expert directory</b><span>Ranked by graded output and benchmark scores, not CVs.</span></div>
+    <div><b>Asset listing flow</b><span>Submit a rubric or dataset; approve it or return a reason to improve.</span></div>
+    <div><b>Enterprise requests</b><span>A buyer posts a need; the system matches top-scored experts.</span></div>
+    <div><b>Transaction view</b><span>The sale, the expert's payout and Mercor's fee.</span></div>
+    <div><b>Promotion trigger</b><span>Top scorers are flagged for paid lab projects.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+  <p class="kick">SOURCES AND METHOD</p>
+  <p style="margin:0;max-width:70ch;color:var(--mute)">Independent hypothesis from public information; not affiliated with Mercor. Revenue figures are gross, before contractor payouts, and partly third-party estimates.</p>
+  <ul class="src">
+    <li><a rel="noopener noreferrer" href="https://dealroom.co/news/137121-mercor-doubles-to-2b-gross-revenue-run-rate-as-ai-labs-buy-expert-data/">Dealroom: Mercor doubles to $2B gross revenue run rate</a></li>
+    <li><a rel="noopener noreferrer" href="https://sacra.com/c/mercor/">Sacra: Mercor company profile</a></li>
+    <li><a rel="noopener noreferrer" href="https://siliconvalleyinvestclub.com/id/mercor/">Silicon Valley Invest Club: Mercor profile</a></li>
+    <li><a rel="noopener noreferrer" href="https://cryptobriefing.com/mercor-614m-revenue-ai-infrastructure">Crypto Briefing: Mercor's $614M first-half revenue</a></li>
+    <li><a rel="noopener noreferrer" href="https://mercor.com/apex/">Mercor: APEX benchmarks</a></li>
+    <li><a rel="noopener noreferrer" href="https://e.vnexpress.net/news/tech/enterprises/world-s-youngest-self-made-billionaires-face-backlash-over-alleged-pay-cuts-at-ai-startup-mercor-4965231.html">VnExpress: contractor pay-cut backlash</a></li>
+    <li><a rel="noopener noreferrer" href="https://www.aol.com/articles/pay-cuts-poaching-pivoting-inside-091101909.html">Business Insider via AOL: industry pay cuts and valuations</a></li>
+    <li><a rel="noopener noreferrer" href="https://www.thestar.com.my/tech/tech-news/2026/08/08/the-work-of-helping-ai-destroy-work">The Star / NYT: the work of helping AI</a></li>
+  </ul>
+</div></section>
+<footer class="foot">Case study by Hira · LoopForge Growth Engineering Studio. Opinions and assumptions are the author's own.</footer>
+
+<script src="mercor.js" defer></script>
+</body>
+</html>

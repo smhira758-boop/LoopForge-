@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visibility Infrastructure · LoopForge</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+body{margin:0;background:#f1f0eb}
+a{color:#c2410c}a:hover{color:#9a330a}
+@keyframes lfwave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes lfring{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+@keyframes lfspin{to{transform:rotate(360deg)}}
+@keyframes lfflow{to{stroke-dashoffset:-24}}
+.lf-in:focus-visible,.lf-btn:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>html,body{margin:0;background:#f1f0eb;overflow-x:hidden}#lf-stage{position:relative}</style>
+</head>
+<body>
+<div id="lf-stage"></div>
+<template id="lf-tpl">
+<div style="position: relative; width: 1600px; height: 1200px; overflow: hidden; background: #f1f0eb; color: #0f1217; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 24px">
+
+<div aria-hidden="true" style="position: absolute; left: 680px; top: 180px; width: 840px; height: 840px; border-radius: 50%; border: 1px dashed #cfcac0"></div>
+<div aria-hidden="true" style="position: absolute; left: 800px; top: 300px; width: 600px; height: 600px; border-radius: 50%; border: 1px solid #dcd9d0; animation: lfspin 60s linear infinite"><span style="position: absolute; left: 292px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #c2410c"></span></div>
+
+<svg aria-hidden="true" width="960" height="1200" viewBox="620 0 960 1200" style="position: absolute; left: 620px; top: 0; width: 960px; height: 1200px; overflow: visible">
+<sc-for list="{{spokes}}" as="s" hint-placeholder-count="5"><line x1="1100" y1="600" x2="{{s.x}}" y2="{{s.y}}" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 8" opacity="{{s.op}}" style="animation: lfflow .8s linear infinite; transition: opacity .4s"></line></sc-for>
+<sc-for list="{{rays}}" as="r" hint-placeholder-count="4"><line x1="{{r.x1}}" y1="{{r.y1}}" x2="{{r.x2}}" y2="{{r.y2}}" stroke="#8a8378" stroke-width="1.5" stroke-dasharray="3 6" opacity="{{r.op}}" style="transition: opacity .4s"></line></sc-for>
+</svg>
+
+<div aria-hidden="true" style="position: absolute; left: 990px; top: 490px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid #c2410c; animation: lfring 2.6s ease-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 990px; top: 490px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid #c2410c; animation: lfring 2.6s ease-out 1.3s infinite"></div>
+<div style="position: absolute; left: 980px; top: 480px; width: 240px; height: 240px; border-radius: 50%; background: #c2410c; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 28px; box-sizing: border-box; box-shadow: 0 24px 50px -18px rgba(194,65,12,.7)">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #fde3d6">YOUR IDEA</span>
+<span aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 28px"><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out infinite"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out .15s infinite"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out .3s infinite"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out .45s infinite"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out .6s infinite"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out .75s infinite"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #ffffff; animation: lfwave .9s ease-in-out .9s infinite"></span></span>
+<b style="font-size: 20px; line-height: 25px">{{ideaTitle}}</b>
+</div>
+
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+<div style="position: absolute; left: {{n.left}}px; top: {{n.top}}px; width: 250px; box-sizing: border-box; padding: 14px 16px; background: #ffffff; border: 1px solid #dcd9d0; border-radius: 14px; box-shadow: 0 16px 30px -20px rgba(15,18,23,.45); opacity: {{n.op}}; transform: {{n.tf}}; transition: opacity .45s ease, transform .45s cubic-bezier(.2,1.4,.4,1)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #c2410c"><span>{{n.kind}}</span><span style="font-weight: 600; letter-spacing: 0; color: #5b5f66">{{n.when}}</span></div>
+<div style="margin-top: 6px; font-size: 15px; line-height: 21px; font-weight: 600">{{n.title}}</div>
+</div>
+</sc-for>
+
+<sc-for list="{{signals}}" as="g" hint-placeholder-count="4">
+<div style="position: absolute; left: {{g.left}}px; top: {{g.top}}px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border-radius: 99px; background: #0f1217; color: #f1f0eb; font-size: 14px; font-weight: 600; white-space: nowrap; opacity: {{g.op}}; transform: {{g.tf}}; transition: opacity .4s ease, transform .4s cubic-bezier(.2,1.4,.4,1)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ec6a2e"></span>{{g.label}}</div>
+</sc-for>
+<div style="position: absolute; left: 1388px; top: 1132px; font-size: 13px; color: #5b5f66; opacity: {{sigNoteOp}}; transition: opacity .4s">Example signals, not client results</div>
+
+<div style="position: absolute; left: 64px; top: 56px; width: 560px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700"><svg aria-hidden="true" width="26" height="28" viewBox="250 230 580 620"><path d="M425 356A230 230 0 1 0 655 356" fill="none" stroke="#0f1217" stroke-width="84"/><path d="M540 251 614 325 540 399 466 325Z" fill="#c2410c"/></svg><span>LoopForge <span style="font-weight: 400; color: #5b5f66">· Visibility Infrastructure</span></span></div>
+<h1 style="margin: 12px 0 0; font-size: 60px; line-height: 64px; font-weight: 300; letter-spacing: -0.02em">One idea.<br><span style="font-weight: 800; color: #c2410c">Everywhere</span> your clients look.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 29px; color: #5b5f66">Type a topic you could talk about for ten minutes. Watch it become a week of content that brings the right clients to you.</p>
+<form data-on-submit="{{spread}}" style="display: flex; flex-direction: column; gap: 8px; margin: 0">
+<label for="lf-idea" style="font-size: 14px; font-weight: 700">Your topic</label>
+<div style="display: flex; gap: 10px">
+<input id="lf-idea" class="lf-in" type="text" maxlength="40" value="{{draft}}" data-on-change="{{setDraft}}" placeholder="e.g. pricing strategy" style="flex: 1; min-width: 0; height: 52px; padding: 0 16px; border: 1.5px solid #0f1217; border-radius: 12px; background: #ffffff; color: #0f1217; font: 500 17px 'Hanken Grotesk', system-ui, sans-serif">
+<button class="lf-btn" type="submit" style="flex: none; height: 52px; padding: 0 22px; border: 0; border-radius: 12px; background: #c2410c; color: #ffffff; font: 700 17px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer">Spread it</button>
+</div>
+</form>
+
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px">
+<div style="display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #dcd9d0"><b style="flex: none; width: 36px; font-size: 22px; font-weight: 800; color: {{sys1}}; transition: color .4s">01</b><span><b>Thought-leadership pipeline</b><br><span style="color: #5b5f66">Captures your idea from a short voice note and drafts it in your voice.</span></span></div>
+<div style="display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #dcd9d0"><b style="flex: none; width: 36px; font-size: 22px; font-weight: 800; color: {{sys2}}; transition: color .4s">02</b><span><b>Content distribution engine</b><br><span style="color: #5b5f66">Turns it into every format and schedules it across your channels.</span></span></div>
+<div style="display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #dcd9d0; border-bottom: 1px solid #dcd9d0"><b style="flex: none; width: 36px; font-size: 22px; font-weight: 800; color: {{sys3}}; transition: color .4s">03</b><span><b>Niche positioning assets</b><br><span style="color: #5b5f66">Every piece points to one page that says exactly who you help.</span></span></div>
+</div>
+
+<div style="display: flex; gap: 28px; align-items: baseline">
+<span><b style="font-size: 44px; line-height: 48px; font-weight: 800">{{countIdeas}}</b> <span style="color: #5b5f66">idea</span></span>
+<span><b style="font-size: 44px; line-height: 48px; font-weight: 800; color: #c2410c">{{countPieces}}</b> <span style="color: #5b5f66">pieces</span></span>
+<span><b style="font-size: 44px; line-height: 48px; font-weight: 800">1</b> <span style="color: #5b5f66">voice note from you</span></span>
+</div>
+</div>
+
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/visibility.js"></script>
+</body>
+</html>

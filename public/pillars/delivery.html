@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Infrastructure · LoopForge</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+body{margin:0;background:#f1f0eb}
+a{color:#c2410c}a:hover{color:#9a330a}
+@keyframes lfpulse{0%{box-shadow:0 0 0 0 rgba(194,65,12,.55)}100%{box-shadow:0 0 0 18px rgba(194,65,12,0)}}
+@keyframes lfin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lfdash{to{stroke-dashoffset:-14}}
+@keyframes lffloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes lfblink{0%,100%{opacity:1}50%{opacity:.25}}
+.lf-flow>path{stroke-dasharray:7 7;animation:lfdash .9s linear infinite}
+.lf-btn:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>html,body{margin:0;background:#f1f0eb;overflow-x:hidden}#lf-stage{position:relative}</style>
+</head>
+<body>
+<div id="lf-stage"></div>
+<template id="lf-tpl">
+<div style="position: relative; width: 1600px; height: 1400px; background: #f1f0eb; color: #0f1217; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 24px">
+
+<svg class="lf-flow" aria-hidden="true" width="8" height="48" viewBox="0 0 8 48" preserveAspectRatio="none" style="position: absolute; left: 1392px; top: 292px; width: 8px; height: 48px; overflow: visible; fill: none; stroke: {{aLoop}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><path d="M 4 48 L 4 0"></path></svg>
+<svg class="lf-flow" aria-hidden="true" width="924" height="8" viewBox="0 0 924 8" preserveAspectRatio="none" style="position: absolute; left: 472px; top: 288px; width: 924px; height: 8px; overflow: visible; fill: none; stroke: {{aLoop}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><path d="M 924 4 L 0 4"></path></svg>
+<svg class="lf-flow" role="img" aria-label="From Delivered on plan back to the Project workflows: retro data updates the playbook" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 468px; top: 292px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: {{aLoop}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8a8378" stroke="none" style="stroke: none; fill: #8a8378; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+
+<svg class="lf-flow" role="img" aria-label="From the Signed engagement to the Project workflows" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 296px; top: 472px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: {{a1}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#0f1217" stroke="none" style="stroke: none; fill: #0f1217; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg class="lf-flow" role="img" aria-label="From the Project workflows to the Analytics pipeline" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 600px; top: 472px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: {{a2}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#0f1217" stroke="none" style="stroke: none; fill: #0f1217; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg class="lf-flow" role="img" aria-label="From the Analytics pipeline to the Client portal" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 904px; top: 472px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: {{a3}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#0f1217" stroke="none" style="stroke: none; fill: #0f1217; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg class="lf-flow" role="img" aria-label="From the Client portal to Delivered on plan" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 1208px; top: 472px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: {{a4}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#0f1217" stroke="none" style="stroke: none; fill: #0f1217; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg class="lf-flow" role="img" aria-label="From the Analytics pipeline down to the Drift alert" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 772px; top: 612px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: {{aDown}}; stroke-width: 2; stroke-linecap: round; transition: stroke .4s"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#0f1217" stroke="none" style="stroke: none; fill: #0f1217; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 75" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+
+<div style="position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700"><svg aria-hidden="true" width="26" height="28" viewBox="250 230 580 620"><path d="M425 356A230 230 0 1 0 655 356" fill="none" stroke="#0f1217" stroke-width="84"/><path d="M540 251 614 325 540 399 466 325Z" fill="#c2410c"/></svg><span>LoopForge <span style="font-weight: 400; color: #5b5f66">· Delivery Infrastructure</span></span></div>
+<h1 style="position: absolute; left: 64px; top: 100px; width: 1180px; margin: 0; font-size: 40px; line-height: 48px; font-weight: 300; letter-spacing: -0.01em">Deliver every engagement on plan and on margin</h1>
+<p style="position: absolute; left: 64px; top: 160px; width: 1180px; margin: 0; font-size: 19px; line-height: 28px; color: #5b5f66">Three systems that run every project the same way, catch drift early, and keep clients updated without email chases.</p>
+<p aria-live="polite" style="position: absolute; left: 64px; top: 204px; width: 900px; margin: 0; font-size: 15px; line-height: 24px; font-weight: 700; color: #c2410c">{{caption}}</p>
+
+<button class="lf-btn" type="button" data-on-click="{{toggle}}" style="position: absolute; left: 1296px; top: 52px; width: 240px; height: 48px; border: 0; border-radius: 10px; background: #c2410c; color: #ffffff; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="{{btnIcon}}" fill="#ffffff"/></svg>{{btnLabel}}</button>
+<button class="lf-btn" type="button" data-on-click="{{next}}" style="position: absolute; left: 1296px; top: 112px; width: 114px; height: 44px; border: 1px solid #0f1217; border-radius: 10px; background: transparent; color: #0f1217; font: 600 15px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer">Next step</button>
+<button class="lf-btn" type="button" data-on-click="{{reset}}" style="position: absolute; left: 1422px; top: 112px; width: 114px; height: 44px; border: 1px solid #dcd9d0; border-radius: 10px; background: transparent; color: #5b5f66; font: 600 15px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer">Reset</button>
+<div aria-hidden="true" style="position: absolute; left: 1296px; top: 172px; width: 240px; display: flex; gap: 4px">
+<sc-for list="{{progress}}" as="p" hint-placeholder-count="7"><span style="flex: 1; height: 6px; border-radius: 3px; background: {{p.c}}; transition: background .4s"></span></sc-for>
+</div>
+
+<div style="position: absolute; left: 724px; top: 252px; width: 420px; text-align: center; font-size: 13px; line-height: 16px; color: #5b5f66">Every project: retro data updates the playbook for the next one</div>
+
+<div style="position: absolute; left: 64px; top: 340px; width: 232px; height: 272px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; border-radius: 16px; transition: all .4s; {{c1}}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.75" stroke-linejoin="round"><path d="M4 17c3 0 4-8 7-8s1 6 4 6 3-3 5-3"/><path d="M4 21h16"/></svg><span><span style="font-size: 13px; font-weight: 700; color: #c2410c">THE ENGAGEMENT</span><br><b style="font-size: 18px">A client signs</b><br><span style="color: #5b5f66">New scope, new team, new deadlines. Day one starts here.</span></span></div>
+
+<div style="position: absolute; left: 344px; top: 340px; width: 256px; height: 272px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; background: #ffffff; border-radius: 16px; transition: all .4s; {{c2}}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg><span><span style="font-size: 13px; font-weight: 700; color: #c2410c">SYSTEM 01</span><br><b style="font-size: 18px">Standardized project workflows</b><br><span style="color: #5b5f66">Every project runs your playbook: templates, owners, checkpoints, set up in minutes.</span></span></div>
+
+<div style="position: absolute; left: 648px; top: 340px; width: 256px; height: 272px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; background: #ffffff; border-radius: 16px; transition: all .4s; {{c3}}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.75" stroke-linecap="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-7"/></svg><span><span style="font-size: 13px; font-weight: 700; color: #c2410c">SYSTEM 02</span><br><b style="font-size: 18px">Data analytics pipeline</b><br><span style="color: #5b5f66">Hours, budget and milestones pulled from your tools into one live view, every day.</span></span></div>
+
+<div style="position: absolute; left: 952px; top: 340px; width: 256px; height: 272px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; background: #ffffff; border-radius: 16px; transition: all .4s; {{c5}}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="12" cy="14.5" r="2.2"/></svg><span><span style="font-size: 13px; font-weight: 700; color: #c2410c">SYSTEM 03</span><br><b style="font-size: 18px">Client collaboration portal</b><br><span style="color: #5b5f66">Clients see live status, files and approvals in one place, without chasing emails.</span></span></div>
+
+<div style="position: absolute; left: 1256px; top: 340px; width: 280px; height: 272px; box-sizing: border-box; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; background: #c2410c; color: #ffffff; border-radius: 16px; transition: all .4s; animation: lffloat 3.2s ease-in-out infinite; {{c6}}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg><span><span style="font-size: 13px; font-weight: 700; color: #fde3d6">THE RESULT</span><br><b style="font-size: 22px; line-height: 30px">Delivered on plan, on margin</b><br><span style="color: #fde3d6">No implementation drift, consistent quality, and clients who come back for more.</span></span></div>
+
+<div style="position: absolute; left: 64px; top: 692px; width: 536px; height: 260px; box-sizing: border-box; padding: 24px 28px; display: flex; align-items: center; background: #0f1217; color: #f1f0eb; border-radius: 16px"><span><span style="font-size: 13px; font-weight: 700; color: #ec6a2e">WHAT YOU GET</span><br>Standard project playbook with templates and checkpoints<br>Live delivery dashboard: hours, budget, milestones<br>Drift alerts before margin is lost<br>Branded client portal: status, files and approvals<br>Monthly margin report for every engagement</span></div>
+
+<div style="position: absolute; left: 648px; top: 692px; width: 256px; height: 260px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; background: #ffffff; border-radius: 16px; transition: all .4s; {{c4}}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span><span style="font-size: 13px; font-weight: 700; color: #c2410c">DRIFT ALERT</span><br><b style="font-size: 18px">Caught in days, not months</b><br><span style="color: #5b5f66">When hours or scope run past plan, the partner is alerted before margin is lost.</span></span></div>
+
+<div style="position: absolute; left: 952px; top: 692px; width: 584px; height: 260px; box-sizing: border-box; padding: 22px 26px; background: #ffffff; border: 1px solid #dcd9d0; border-radius: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><b style="font-size: 16px">Live project · Northbridge Advisory</b><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: {{liveColor}}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{liveColor}}; animation: lfblink 1.2s ease-in-out infinite"></span>{{liveLabel}}</span></div>
+<div style="margin-top: 10px; font-size: 14px; line-height: 20px; color: #5b5f66; min-height: 20px">{{previewTop}}</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px"><span style="flex: none; width: 132px">{{b.name}}</span><span style="flex: 1; height: 10px; background: #ecebe6; border-radius: 6px; overflow: hidden"><span style="display: block; height: 10px; width: {{b.w}}%; background: {{b.c}}; border-radius: 6px; transition: width .9s ease"></span></span><b style="flex: none; width: 108px; text-align: right">{{b.v}}</b></div>
+</sc-for>
+</div>
+<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #ecebe6; font-size: 14px; line-height: 20px; color: {{propColor}}; font-weight: 600">{{propLine}}</div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: {{dotX}}px; top: {{dotY}}px; width: 18px; height: 18px; border-radius: 50%; background: #c2410c; border: 3px solid #ffffff; box-sizing: border-box; opacity: {{dotOpacity}}; transition: left .7s ease, top .7s ease, opacity .3s; animation: lfpulse 1.2s ease-out infinite"></div>
+
+<div style="position: absolute; left: 64px; top: 1000px; width: 1472px; height: 320px; box-sizing: border-box; padding: 24px 28px; background: #ffffff; border: 1px solid #dcd9d0; border-radius: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px"><b style="font-size: 17px">Live activity: one project</b><span style="font-size: 13px; color: #5b5f66">Sample project · illustrative content, not client results</span></div>
+<sc-if value="{{idle}}" hint-placeholder-val="{{ false }}"><div style="color: #5b5f66">Press Run a project to watch one engagement from kickoff to delivery.</div></sc-if>
+<sc-for list="{{events}}" as="ev" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; padding: 3px 0; border-top: 1px solid #ecebe6; animation: lfin .4s ease-out"><span style="flex: none; width: 120px; font-weight: 700; color: #c2410c">{{ev.time}}</span><span>{{ev.text}}</span></div>
+</sc-for>
+</div>
+
+<p style="position: absolute; left: 64px; top: 1344px; width: 1472px; margin: 0; font-size: 16px; line-height: 24px; color: #5b5f66"><b style="color: #0f1217">Your time:</b> approve the playbook once. Every project after that runs on it.</p>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/delivery.js"></script>
+</body>
+</html>

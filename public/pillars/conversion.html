@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversion Infrastructure · LoopForge</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#c2410c}a:hover{color:#9a330a}
+@keyframes lfbob{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes lfstripe{to{background-position:48px 0}}
+.lf-range{width:100%;accent-color:#c2410c;height:28px;cursor:pointer}
+.lf-btn:focus-visible,.lf-range:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>html,body{margin:0;background:#ffffff;overflow-x:hidden}#lf-stage{position:relative}</style>
+</head>
+<body>
+<div id="lf-stage"></div>
+<template id="lf-tpl">
+<div style="width: 1600px; height: 1280px; box-sizing: border-box; padding: 56px 64px; background: #ffffff; color: #0f1217; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 24px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700"><svg aria-hidden="true" width="26" height="28" viewBox="250 230 580 620"><path d="M425 356A230 230 0 1 0 655 356" fill="none" stroke="#0f1217" stroke-width="84"/><path d="M540 251 614 325 540 399 466 325Z" fill="#c2410c"/></svg><span>LoopForge <span style="font-weight: 400; color: #5b5f66">· Conversion Infrastructure</span></span></div>
+<span style="font-size: 13px; color: #5b5f66">Diagnostic assessment · Gap analysis · Proposal templates</span>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 48px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 60px; line-height: 64px; font-weight: 300; letter-spacing: -0.02em">Same prospect.<br><span style="font-weight: 800">Two very different <span style="color: #c2410c">weeks.</span></span></h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 29px; color: #5b5f66">Set the sliders to how your firm sells today, then press Race. The top lane is your current process. The bottom lane runs on our Conversion Infrastructure.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 18px; background: #f1f0eb">
+<label style="display: flex; flex-direction: column; font-size: 14px; color: #5b5f66"><span style="display: flex; justify-content: space-between"><span>Days until a proposal goes out today</span><b style="color: #0f1217">{{propDays}} days</b></span><input class="lf-range" type="range" min="3" max="30" step="1" value="{{propDays}}" data-on-change="{{setProp}}"></label>
+<label style="display: flex; flex-direction: column; font-size: 14px; color: #5b5f66"><span style="display: flex; justify-content: space-between"><span>Partner hours per proposal</span><b style="color: #0f1217">{{hrs}} hrs</b></span><input class="lf-range" type="range" min="2" max="30" step="1" value="{{hrs}}" data-on-change="{{setHrs}}"></label>
+<label style="display: flex; flex-direction: column; font-size: 14px; color: #5b5f66"><span style="display: flex; justify-content: space-between"><span>Days the prospect takes to decide</span><b style="color: #0f1217">{{decDays}} days</b></span><input class="lf-range" type="range" min="3" max="30" step="1" value="{{decDays}}" data-on-change="{{setDec}}"></label>
+<button class="lf-btn" type="button" data-on-click="{{race}}" style="height: 50px; margin-top: 4px; border: 0; border-radius: 12px; background: #c2410c; color: #ffffff; font: 700 17px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="#ffffff"/></svg>{{raceLabel}}</button>
+</div>
+</div>
+
+<sc-for list="{{lanes}}" as="L" hint-placeholder-count="2">
+<section style="position: relative; height: 238px; box-sizing: border-box; padding: 22px 28px; border-radius: 20px; background: {{L.bg}}; color: {{L.ink}}; border: {{L.border}}">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div><span style="font-size: 12px; font-weight: 800; letter-spacing: .08em; color: {{L.kickColor}}">{{L.kick}}</span><br><b style="font-size: 22px; line-height: 30px">{{L.name}}</b></div>
+<div style="text-align: right"><span style="font-size: 12px; font-weight: 800; letter-spacing: .08em; color: {{L.kickColor}}">{{L.clockLabel}}</span><br><b style="font-size: 40px; line-height: 44px; font-weight: 800; font-variant-numeric: tabular-nums">{{L.clock}}</b></div>
+</div>
+<div style="position: absolute; left: 48px; right: 48px; top: 110px; height: 8px; border-radius: 4px; background: {{L.track}}"></div>
+<div style="position: absolute; left: 48px; top: 110px; height: 8px; width: {{L.fill}}px; border-radius: 4px; background: {{L.fillBg}}; background-size: 48px 8px; animation: lfstripe .6s linear infinite"></div>
+<sc-for list="{{L.pins}}" as="p" hint-placeholder-count="4"><span style="position: absolute; left: {{p.x}}px; top: 114px; width: 26px; height: 26px; transform: translate(-50%, -50%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; background: {{p.bg}}; color: {{p.fg}}; border: 2px solid {{p.ring}}; transition: background .3s, color .3s">{{p.n}}</span></sc-for>
+<span aria-hidden="true" style="position: absolute; left: {{L.runnerX}}px; top: 114px; width: 22px; height: 22px; border-radius: 50%; background: {{L.runner}}; border: 4px solid {{L.runnerRing}}; box-shadow: 0 6px 14px -4px rgba(0,0,0,.4); animation: lfbob .5s ease-in-out infinite"></span>
+<div style="position: absolute; left: 28px; right: 28px; top: 150px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{L.pins}}" as="p" hint-placeholder-count="4"><div style="font-size: 14px; line-height: 20px; opacity: {{p.textOp}}; transition: opacity .3s"><b style="color: {{L.kickColor}}">{{p.n}} · {{p.day}}</b><br>{{p.label}}</div></sc-for>
+</div>
+</section>
+</sc-for>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+<div style="padding: 20px 24px; border-radius: 18px; background: #0f1217; color: #f1f0eb"><span style="font-size: 13px; color: #a3a7ad">The proposal arrives</span><br><b style="font-size: 44px; line-height: 52px; font-weight: 800; color: #ec6a2e">{{sooner}}</b><span style="color: #a3a7ad"> sooner</span></div>
+<div style="padding: 20px 24px; border-radius: 18px; background: #0f1217; color: #f1f0eb"><span style="font-size: 13px; color: #a3a7ad">Partner time back, every proposal</span><br><b style="font-size: 44px; line-height: 52px; font-weight: 800; color: #ec6a2e">{{hoursBack}}</b></div>
+<div style="padding: 20px 24px; border-radius: 18px; background: #0f1217; color: #f1f0eb"><span style="font-size: 13px; color: #a3a7ad">The decision lands on</span><br><b style="font-size: 44px; line-height: 52px; font-weight: 800; color: #ec6a2e">{{decisionDay}}</b><span style="color: #a3a7ad"> {{decisionVs}}</span></div>
+</div>
+
+<p style="margin: 0; font-size: 14px; color: #5b5f66">Your numbers, not a promise. With the system, the gap report is instant and the proposal is drafted from the prospect's answers, then reviewed by a partner (about 45 minutes) within a day. Decision time is kept the same in both lanes.</p>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/conversion.js"></script>
+</body>
+</html>
