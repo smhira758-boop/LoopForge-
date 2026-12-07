@@ -1,73 +1,26 @@
-# LoopForge · Studio portfolio site
+Hi, I'm Hira 👋
 
-Static portfolio for LoopForge Growth Engineering Studio. Plain HTML, CSS and JavaScript, no framework, no runtime dependencies, no trackers.
+I'm a growth engineer and the founder of LoopForge. I design, build and run the systems that help B2B consultancies grow without adding more partner hours.
 
-```
-public/                     ← the site (edit here)
-  index.html                ← home page
-  privacy.html              ← privacy & security notice
-  case-study/mercor.html    ← Mercor growth case study (+ mercor.js)
-  pillars/*.html            ← the 4 interactive system demos shown in the pop-up
-  assets/css/               ← fonts.css (self-hosted), styles.css, pages.css
-  assets/js/                ← main.js (site behaviour), config.js (generated)
-  assets/fonts|img|video/   ← self-hosted media
-  _headers                  ← security headers for Netlify / Cloudflare Pages
-  robots.txt, .well-known/security.txt
-scripts/build.mjs           ← copies public/ → dist/ and writes config.js from .env
-scripts/preview.mjs         ← local server with production-like headers
-.env.example                ← public config template (copy to .env)
-vercel.json, netlify.toml   ← host config
-```
+Most consultancies are excellent at the work and stuck on everything around it: new clients arrive only through referrals, proposals take weeks, projects drift, and revenue stops the moment the senior team's calendar is full. I fix that with infrastructure, not advice decks.
 
-## Run it
+LoopForge is founder-led. When you work with the studio, you work with me directly.
 
-```bash
-cp .env.example .env        # then edit SITE_URL to your domain
-npm run build               # → dist/
-npm run preview             # → http://127.0.0.1:4173
-```
+What the studio builds
 
-Node 18+ only. There is nothing to `npm install`.
+LoopForge builds four kinds of infrastructure. Each one is a working system, not a slide.
 
-## Deploy
-
-- **Netlify / Cloudflare Pages:** build command `npm run build`, publish directory `dist`. `_headers` is picked up automatically.
-- **Vercel:** import the repo; `vercel.json` sets the build and headers.
-- **Any static host:** upload `dist/` and add the headers from `_headers` in your host's settings.
-
-## Privacy by design
-
-| What | How |
-|---|---|
-| No tracking | No cookies, localStorage, analytics, pixels or third-party scripts. |
-| No font/IP leaks | All fonts are self-hosted (`assets/fonts`), so no request goes to Google Fonts. |
-| Data minimisation | The site itself collects nothing. Visitors only share data by choosing to open a form. |
-| Clear notice | `privacy.html` explains what each form collects, where it goes (n8n Cloud, Discord) and how to get it deleted. |
-| Referrers | `strict-origin-when-cross-origin` site-wide, `noreferrer` on every external link. |
-
-## Security
-
-| Control | Where |
-|---|---|
-| Content Security Policy | `<meta>` on every page. Home page: `script-src 'self'; style-src 'self'`, no inline scripts or styles at all. Demo and case-study pages allow inline styles only (their templates need them), never inline scripts. |
-| Clickjacking | `X-Frame-Options: SAMEORIGIN` (the demos are framed only by this site). |
-| HTTPS | HSTS header + `upgrade-insecure-requests`. |
-| MIME sniffing | `X-Content-Type-Options: nosniff`. |
-| Browser APIs | `Permissions-Policy` turns off camera, mic, location, payment, USB and FLoC. |
-| No secrets in the frontend | Forms post to n8n; the Discord webhook lives in an n8n credential. `scripts/build.mjs` refuses to build if `.env` contains anything that looks like a webhook, token or key. |
-| Safe links | Config URLs must be `https://`; external links use `rel="noopener noreferrer"`. |
-| Disclosure | `/.well-known/security.txt` tells researchers how to report issues. |
-
-## Before you go live (checklist)
-
-- [ ] Set `SITE_URL` in `.env` to your real domain and rebuild.
-- [ ] Read `privacy.html` and confirm the retention period (12 months) and response time (30 days) are what you want to promise.
-- [ ] **Rotate one secret:** the Discord webhook URL is stored as plain text in a Set node ("Report Config") of the n8n workflow *LoopForge | Executive Report Engine v2*. Move it into a Discord Webhook credential (like the new forms use) and regenerate the webhook in Discord, since anyone who sees that workflow can post to your channel.
-- [ ] The report-engine demo video shows your Gmail inbox. Re-record or blur it if you'd rather not show your address.
-- [ ] Delete the test rows ("TEST (Claude setup check)") from the `lf_call_requests` and `lf_contact_messages` data tables in n8n.
-
-## Editing
-
-- Text and links: edit `public/index.html`. Layout classes `u0…uN` live at the bottom of `assets/css/styles.css`.
-- Form URLs: change them in `.env` (not in the HTML) and rebuild.
-- Brand: orange `#FF7A45`, ink `#111317`, paper `#F2F0EB`; fonts Space Grotesk (headings), Inter (body), JetBrains Mono (labels).
+	Pillar	What it does for a consultancy	Systems I build
+01	Visibility	Ideal clients find you first	Content distribution engines, thought-leadership publishing pipelines, niche positioning assets
+02	Conversion	Conversations become signed engagements	Interactive diagnostic tools, automated gap-analysis questionnaires, high-ROI proposal templates
+03	Delivery	Projects ship on time and on margin	Standardised project workflows, data analytics pipelines, client collaboration portals
+04	Scaling	Revenue grows beyond billable hours	Productised advisory tools, asset-based consulting workflows
+Selected work
+Growth Leak Audit: a 4-minute online quiz that shows a consultancy where it's losing revenue and what to fix first, with a scored report at the end. Try it live →
+Executive Report Engine: when the team updates the project sheet, partners get an automatic email and Discord alert flagging delayed projects, plus the same report every weekday at 8 AM.
+Mercor Growth Case Study: independent research on why Mercor's expert pool is bigger than its paid work, and a hypothesis to activate the idle 90%. (In this repo: public/case-study/mercor.html.)
+How we work together
+Discovery call: we map your growth goals and bottlenecks.
+Technical audit: I review your current systems and set the timeline.
+Build: I engineer and launch the infrastructure.
+Run & improve: I monitor, refine and compound the results.
