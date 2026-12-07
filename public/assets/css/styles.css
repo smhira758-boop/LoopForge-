@@ -17,7 +17,7 @@ button{font-family:inherit;cursor:pointer}
 
 .lift{transition:transform .3s ease}.lift:hover{transform:translateY(-8px)}
 .arc{transition:transform .3s ease,box-shadow .3s ease}.arc:hover{transform:translateY(-4px)}.arc .go{transition:transform .3s ease}.arc:hover .go{transform:rotate(-45deg)}
-@media (max-width:760px){.hide-sm{display:none}}
+@media (max-width:760px){.hide-sm{display:none!important}.nav-link{display:none!important}.wordmark{font-size:20.5vw!important;top:100px!important}.hero-photo{margin-top:72px!important;width:68vw!important}.hero-copy{margin-top:12px!important}}
 /* ---------- components added for the static site ---------- */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
